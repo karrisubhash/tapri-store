@@ -1,4 +1,7 @@
+import type { MethodId } from "../lib/payment";
 import type { Totals } from "../lib/pricing";
+
+export type { MethodId };
 
 export interface Line {
   key: string; // `${productId}|${variant}` - the same product in two sizes is two lines
@@ -17,8 +20,6 @@ export interface Address {
   state: string;
   pincode: string;
 }
-
-export type MethodId = "upi" | "card" | "netbanking" | "cod";
 
 export interface OrderItem {
   name: string;

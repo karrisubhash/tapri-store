@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { COUPONS } from "../data/coupons";
 import { PRODUCTS, type Product } from "../data/products";
 import { formatINR, discountPercent } from "./money";
-import { cardNumberError, cvvError, detectBrand, expiryError, formatCardNumber, isCodAllowed, luhnValid, upiIdError } from "./payment";
+import { cardNumberError, cvvError, describeMethod, detectBrand, draftErrors, emptyDraft, expiryError, formatCardNumber, isCodAllowed, isDraftValid, luhnValid, upiIdError } from "./payment";
 import { bestCoupon, computeTotals, couponAmount, couponStatus, findCoupon, type PricedLine } from "./pricing";
 
 const NOW = new Date("2026-12-18T10:00:00+05:30").getTime();
@@ -138,5 +138,34 @@ describe("payment rules", () => {
     expect(upiIdError("fail@upi")).toBeNull();
     expect(upiIdError("subhash")).not.toBeNull();
     expect(upiIdError("a@b")).not.toBeNull();
+  });
+});
+
+describe("payment form as a whole", () => {
+  const NOW_D = new Date("2026-12-18");
+  it("UPI needs an app or a valid id", () => {
+    expect(isDraftValid(emptyDraft("upi"), 1000, NOW_D)).toBe(false);
+    expect(isDraftValid({ ...emptyDraft("upi"), upiApp: "PhonePe" }, 1000, NOW_D)).toBe(true);
+    expect(isDraftValid({ ...emptyDraft("upi"), upiId: "bad" }, 1000, NOW_D)).toBe(false);
+    expect(isDraftValid({ ...emptyDraft("upi"), upiId: "me@okaxis" }, 1000, NOW_D)).toBe(true);
+  });
+  it("card needs every field", () => {
+    const ok = { ...emptyDraft("card"), cardNumber: "4111 1111 1111 1111", expiry: "12/29", cvv: "123", cardName: "Aarav Mehta" };
+    expect(isDraftValid(ok, 1000, NOW_D)).toBe(true);
+    expect(isDraftValid({ ...ok, cvv: "" }, 1000, NOW_D)).toBe(false);
+    expect(Object.keys(draftErrors(emptyDraft("card"), 1000, NOW_D)).sort()).toEqual(["cardName", "cardNumber", "cvv", "expiry"]);
+  });
+  it("net banking needs a bank", () => {
+    expect(isDraftValid(emptyDraft("netbanking"), 1000, NOW_D)).toBe(false);
+    expect(isDraftValid({ ...emptyDraft("netbanking"), bank: "HDFC Bank" }, 1000, NOW_D)).toBe(true);
+  });
+  it("cash on delivery is refused from 5,000 up", () => {
+    expect(isDraftValid(emptyDraft("cod"), 4999, NOW_D)).toBe(true);
+    expect(draftErrors(emptyDraft("cod"), 5000, NOW_D).cod).toContain("under ₹5,000");
+  });
+  it("the receipt never contains the full card number", () => {
+    const label = describeMethod({ ...emptyDraft("card"), cardNumber: "4111 1111 1111 1111" });
+    expect(label).toBe("Visa ending 1111");
+    expect(label).not.toContain("4111 1111");
   });
 });
