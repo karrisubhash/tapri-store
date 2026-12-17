@@ -76,8 +76,8 @@ Data, state and UI are kept apart on purpose: the money rules live in `lib/` as 
 
 ## Accessibility
 
-Every control has a visible label or an accessible name that contains its visible text. Focus rings are thick and always visible. Tap targets are at least 44px. The variant sheet traps focus, closes on Esc and returns focus to the button that opened it. Toasts and the item count are announced politely. Validation errors are tied to their fields. Moving between screens moves focus to the page and updates the tab title. `prefers-reduced-motion` switches animations off. An axe-core scan (WCAG 2.1 A/AA) of every screen and state found 0 violations.
+Every control has a visible label or an accessible name that contains its visible text. Focus rings are thick and always visible. Tap targets are at least 44px. The variant sheet traps focus, closes on Esc and returns focus to the button that opened it. Toasts and the item count are announced politely. Validation errors are tied to their fields. The variant sheet can be used with the keyboard alone. Moving between screens moves focus to the page and updates the tab title. `prefers-reduced-motion` switches animations off. An axe-core scan (WCAG 2.1 A/AA) of every screen and state found 0 violations.
 
 ## How it was built
 
-Built with AI assistance (Claude Code) and reviewed by me, as the assignment allows. The commit history shows the order of work: scaffold, pure logic with tests, state, screens, then fixes from testing at 360px and with a screen-reader/keyboard pass.
+Built with AI assistance (Claude Code) and reviewed by me, as the assignment allows. The commit history shows the order of work: scaffold, pure logic with tests, state, screens, then fixes found by testing at 360px, with an axe-core scan, and by driving the variant sheet with the keyboard only.

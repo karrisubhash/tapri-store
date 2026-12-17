@@ -15,29 +15,47 @@ interface Props {
 export function VariantSheet({ product: p, opener, onAdd, onClose }: Props) {
   const [variant, setVariant] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose); // always the latest onClose, without re-running the effect below
+  closeRef.current = onClose;
+
+  // Everything the keyboard can land on inside the sheet. In a radio group only one radio is a tab stop.
+  const tabbables = (): HTMLElement[] => {
+    const root = ref.current;
+    if (!root) return [];
+    const buttons = [...root.querySelectorAll<HTMLElement>("button:not(:disabled)")];
+    const radios = [...root.querySelectorAll<HTMLInputElement>("input[type=radio]")];
+    const stop = radios.find((r) => r.checked) ?? radios[0];
+    return [...(stop ? [stop] : []), ...buttons].sort((x, y) => (x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  };
 
   useEffect(() => {
-    ref.current?.querySelector<HTMLElement>("input,button")?.focus();
+    // Start on the first size, not on the close button.
+    ref.current?.querySelector<HTMLElement>("input[type=radio]")?.focus();
     document.body.classList.add("no-scroll");
+    let backwards = false;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeRef.current();
+      if (e.key === "Tab") backwards = e.shiftKey;
+    };
+    // Focus trap: if focus ever lands outside the sheet, bring it back (to the last stop when tabbing backwards).
+    const onFocusIn = (e: FocusEvent) => {
+      if (ref.current?.contains(e.target as Node)) return;
+      const stops = tabbables();
+      (backwards ? stops[stops.length - 1] : stops[0])?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("focusin", onFocusIn);
     return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("focusin", onFocusIn);
       document.body.classList.remove("no-scroll");
       opener?.focus();
     };
   }, [opener]);
 
-  const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") return onClose();
-    if (e.key !== "Tab") return;
-    const items = ref.current?.querySelectorAll<HTMLElement>("button:not([disabled]),input");
-    if (!items?.length) return;
-    const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  };
-
   return (
     <div className="backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" ref={ref} onKeyDown={onKey}>
+      <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" ref={ref}>
         <button className="icon-btn sheet-close" onClick={onClose} aria-label="Close"><XIcon /></button>
         <div className="sheet-head">
           <div className="sheet-art"><ProductArt product={p} size="thumb" /></div>
