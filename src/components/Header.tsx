@@ -14,7 +14,7 @@ export function Header({ route }: { route: Path }) {
   const stepIndex = STEPS.findIndex((s) => s.path === route);
   return (
     <header className="site-header">
-      <a href="#/" className="brand" aria-label="Tapri Supply Co., home">
+      <a href="#/" className="brand">
         <Kulhad />
         <span className="brand-text"><b>TAPRI</b><i>Supply Co.</i></span>
       </a>

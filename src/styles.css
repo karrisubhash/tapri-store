@@ -247,7 +247,7 @@ main:focus { outline: none; }
 .coupon.best { background: #fff3c4; box-shadow: var(--shadow); }
 .coupon.off { background: #efe6d0; border-style: dashed; box-shadow: none; }
 .coupon.applied { outline: 4px solid var(--teal); outline-offset: 2px; }
-.ribbon { position: absolute; top: -13px; right: 12px; background: var(--red); color: #fff; border: 2px solid var(--ink); border-radius: 99px; padding: 2px 12px; font-family: var(--mono); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+.ribbon { position: absolute; top: -13px; right: 12px; background: var(--ink); color: var(--yellow); border: 2px solid var(--ink); border-radius: 99px; padding: 2px 12px; font-family: var(--mono); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .coupon-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .code { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-weight: 500; font-size: 17px; letter-spacing: .06em; border: 2px dashed var(--ink); background: var(--paper); border-radius: 8px; padding: 4px 10px; }
 .coupon h3 { font-size: 19px; }

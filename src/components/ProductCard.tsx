@@ -31,7 +31,7 @@ export function ProductCard({ product: p, wished, inBag, onToggleWish, onAdd }: 
           <s className="mrp"><span className="sr-only">MRP </span>{formatINR(p.mrp)}</s>
           <span className="pct">{off}% off</span>
         </p>
-        <button className="btn btn-block" onClick={(e) => onAdd(e.currentTarget)} aria-label={`Add ${p.name} to bag`}>Add to bag</button>
+        <button className="btn btn-block" onClick={(e) => onAdd(e.currentTarget)} aria-label={`Add to bag, ${p.name}`}>Add to bag</button>
       </div>
     </li>
   );

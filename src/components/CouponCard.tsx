@@ -60,7 +60,7 @@ export function CouponCard({ coupon: c, status, best, applied, canApply, onApply
             <button className="btn btn-small btn-ghost" onClick={onRemove}>Remove</button>
           </>
         ) : (
-          <button className="btn btn-block" disabled={!status.ok || !canApply} onClick={onApply} aria-label={`Apply ${c.code}`}>
+          <button className="btn btn-block" disabled={!status.ok || !canApply} onClick={onApply} aria-label={status.ok ? `Apply coupon ${c.code}` : undefined}>
             {status.ok ? "Apply coupon" : "Not available"}
           </button>
         )}
