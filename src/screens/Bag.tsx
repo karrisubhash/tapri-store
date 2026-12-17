@@ -69,7 +69,7 @@ export function Bag() {
 
           {coupon ? (
             <div className="coupon-row">
-              <span><TagIcon width={18} height={18} style={{ verticalAlign: "-4px" }} /> <b>{coupon.code}</b> applied</span>
+              <span><TagIcon width={18} height={18} style={{ verticalAlign: "-4px" }} /> <b className="code-chip">{coupon.code}</b> applied</span>
               <button className="link-btn" onClick={() => dispatch({ type: "REMOVE_COUPON" })} aria-label={`Remove coupon ${coupon.code}`}>Remove</button>
             </div>
           ) : (

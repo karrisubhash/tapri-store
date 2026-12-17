@@ -99,7 +99,7 @@ export function Checkout() {
             <button className="btn btn-block btn-lg btn-dark" disabled={!valid || processing} onClick={pay} aria-busy={processing}>{payLabel}</button>
             {!valid && <p className="field-hint" style={{ marginTop: 8 }}>Complete the payment details to continue.</p>}
           </div>
-          <p className="secure"><LockIcon width={16} height={16} /> Mocked, secure-looking checkout. No real payment happens.</p>
+          <p className="secure"><LockIcon width={16} height={16} /> Your details stay on this device. No real payment happens.</p>
         </aside>
       </div>
 

@@ -57,6 +57,11 @@ describe("coupon stays in sync with the bag", () => {
     expect(s.toast?.text).toContain("TAPRI250 was removed");
     expect(s.toast?.canUndo).toBe(true);
   });
+  it("undoing the removal brings the coupon back too", () => {
+    const s = run([{ type: "REMOVE_LINE", key: "p04|M" }, { type: "UNDO_REMOVE" }], withCoupon());
+    expect(s.bag).toHaveLength(1);
+    expect(s.couponCode).toBe("TAPRI250");
+  });
   it("placing an order empties the bag and the coupon", () => {
     const s = withCoupon();
     const done = reducer(s, { type: "PLACE_ORDER", method: "upi", order: { id: "T1" } as never });

@@ -92,14 +92,15 @@ export function reducer(state: State, action: Action): State {
       const couponDropped = Boolean(state.couponCode) && !next.couponCode;
       const name = getProduct(line.productId)?.name ?? "Item";
       const text = couponDropped && next.toast ? `${name} removed. ${next.toast.text}` : `${name} removed.`;
-      return { ...next, undo: { line, index }, toast: toast(text, "info", true) };
+      return { ...next, undo: { line, index, couponCode: state.couponCode }, toast: toast(text, "info", true) };
     }
     case "UNDO_REMOVE": {
       if (!state.undo) return state;
-      const { line, index } = state.undo;
+      const { line, index, couponCode } = state.undo;
       const bag = [...state.bag];
       bag.splice(Math.min(index, bag.length), 0, line);
-      return settleCoupon({ ...state, bag, undo: null, toast: toast("Item put back in your bag.") });
+      // Put back the coupon that was dropped with the item; settleCoupon re-checks that it still qualifies.
+      return settleCoupon({ ...state, bag, couponCode: state.couponCode ?? couponCode, undo: null, toast: toast("Item put back in your bag.") });
     }
     case "CHANGE_VARIANT": {
       const line = state.bag.find((l) => l.key === action.key);

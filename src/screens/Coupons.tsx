@@ -36,7 +36,7 @@ export function Coupons() {
     if (!s.ok) {
       return setError(s.reason.startsWith("Add")
         ? `${c.code} needs a bag of ${formatINR(c.minOrder)}. Add ${formatINR(c.minOrder - subtotal)} more to use it.`
-        : `${c.code} has expired. ${s.reason}.`);
+        : `${c.code} ${s.reason.charAt(0).toLowerCase()}${s.reason.slice(1)}. Try another coupon.`);
     }
     setError(null);
     apply(c);

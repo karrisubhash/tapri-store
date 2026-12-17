@@ -58,5 +58,5 @@ export interface State {
   order: Order | null;
   // Not persisted:
   toast: Toast | null;
-  undo: { line: Line; index: number } | null;
+  undo: { line: Line; index: number; couponCode: string | null } | null;
 }
